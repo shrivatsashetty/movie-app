@@ -43,7 +43,7 @@ function App() {
             const url = query
                 ? `${API_BASE_URL}/search/movie?query=${encodeURIComponent(
                       query
-                  )}&include_adult=false&page=3&sort_by=popularity.desc`
+                  )}&include_adult=false&sort_by=popularity.desc`
                 : `${API_BASE_URL}/discover/movie?include_adult=false&sort_by=popularity.desc`;
             const options = {
                 method: "GET",

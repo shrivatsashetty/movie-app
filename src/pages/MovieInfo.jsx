@@ -1,6 +1,9 @@
 import { List, Heart, Bookmark, Play, Info } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { Link } from "react-router-dom";
+
+
 // import { useContext } from "react";
 // import CurrentMovieContext from "../contexts/CurrentMovieContext";
 
@@ -49,7 +52,18 @@ const MoviePage = () => {
 
             {/* Main Content Container */}
             <div className="relative z-10 mx-auto max-w-7xl px-4 py-8 md:px-8 lg:py-12">
-                <div className="flex flex-col gap-8 md:flex-row md:items-start">
+
+                <Link to="/">                
+                    <button className="btn-back my-4 cursor-pointer border-purple-400 border rounded-md"
+                        type="button">
+                        <img src="/btn-arrow-left.svg" alt="Back Button" />
+                    </button>
+                </Link>
+
+
+
+
+                <div className="flex flex-col md:flex-row gap-8 md:items-start">
                     {/* Left Side: Poster */}
                     <div className="w-64 shrink-0 self-center overflow-hidden rounded-xl shadow-2xl md:self-start md:w-80">
                         <img
@@ -76,7 +90,7 @@ const MoviePage = () => {
                                     U/A 16+
                                 </span>
                                 <span>• {movie.release_date}</span>
-                                {/* <span>• {movie.genres.join(", ")}</span> */}
+                                <span>• {movie.original_language}</span>
                             </div>
                         </section>
 
@@ -120,9 +134,9 @@ const MoviePage = () => {
 
                             {/* Emoji Reactions */}
                             <div className="flex gap-1 text-xl">
-                                <span className="cursor-pointer">😆</span>
-                                <span className="cursor-pointer">😍</span>
-                                <span className="cursor-pointer">🤯</span>
+                                <span className="cursor-pointer hover:scale-125 transition-transform">😆</span>
+                                <span className="cursor-pointer hover:scale-125 transition-transform">😍</span>
+                                <span className="cursor-pointer hover:scale-125 transition-transform">🤯</span>
                             </div>
 
                             {/* Vibe Button */}
