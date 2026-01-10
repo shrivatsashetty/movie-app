@@ -2,7 +2,7 @@
 
 const Search = ({searchTerm, setSearchTerm}) => {
   return (
-    <div className="search">
+    <div className="search rounded-full">
         <div>
             <img src="/search.svg" alt="search" />
 
