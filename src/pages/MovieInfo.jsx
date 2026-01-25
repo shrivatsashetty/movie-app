@@ -1,38 +1,22 @@
 import { List, Heart, Bookmark, Play, Info } from "lucide-react";
-import { useEffect, useState } from "react";
 
 import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
 
-
-// import { useContext } from "react";
-// import CurrentMovieContext from "../contexts/CurrentMovieContext";
+import Spinner from "../components/Spinner";
+import UserScore from "../components/UserScore";
 
 const MoviePage = () => {
-    // 1. Initialize state as null or an empty object
-    const [movie, setMovie] = useState(null);
 
-    useEffect(() => {
-        // 2. Define the key you used to save the movie (e.g., 'selectedMovie')
-        const savedMovie = sessionStorage.getItem("selectedMovie");
+    // Get the movie from the Redux store
+    const movie = useSelector((state) => state.selectedMovie.value);
 
-        if (savedMovie) {
-            try {
-                // 3. Parse and update the state
-                setMovie(JSON.parse(savedMovie));
-            } catch (error) {
-                console.error(
-                    "Failed to parse movie data from session storage:",
-                    error
-                );
-            }
-        }
-    }, []); // Empty dependency array means this runs only once on mount
-
-    // 4. Handle the "Loading" state while waiting for the effect to run
+    // handle loading if movie is not available
     if (!movie) {
         return (
             <div className="min-h-screen bg-slate-900 text-white flex items-center justify-center">
-                Loading movie details...
+                <Spinner />{" "}
+                <span className="p-2">Loading movie details...</span>
             </div>
         );
     }
@@ -52,16 +36,14 @@ const MoviePage = () => {
 
             {/* Main Content Container */}
             <div className="relative z-10 mx-auto max-w-7xl px-4 py-8 md:px-8 lg:py-12">
-
-                <Link to="/">                
-                    <button className="btn-back my-4 cursor-pointer border-purple-400 border rounded-md"
-                        type="button">
+                <Link to="/">
+                    <button
+                        className="btn-back my-4 cursor-pointer border-purple-400 border rounded-md"
+                        type="button"
+                    >
                         <img src="/btn-arrow-left.svg" alt="Back Button" />
                     </button>
                 </Link>
-
-
-
 
                 <div className="flex flex-col md:flex-row gap-8 md:items-start">
                     {/* Left Side: Poster */}
@@ -87,7 +69,7 @@ const MoviePage = () => {
 
                             <div className="mt-2 flex flex-wrap items-center gap-2 text-base text-slate-200">
                                 <span className="border border-slate-500 px-1 py-0.5 ">
-                                    U/A 16+
+                                    {movie.adult ? "A 18+" : "U/A 16+"}
                                 </span>
                                 <span>• {movie.release_date}</span>
                                 <span>• {movie.original_language}</span>
@@ -96,47 +78,19 @@ const MoviePage = () => {
 
                         {/* Score and Actions */}
                         <section className="mb-8 flex flex-wrap items-center gap-5">
-                            {/* Circular Progress (Simplified SVG) */}
-                            <div className="flex items-center gap-2 transition-transform hover:scale-105 cursor-pointer">
-                                <div className="relative h-16 w-16">
-                                    <svg
-                                        className="h-full w-full"
-                                        viewBox="0 0 36 36"
-                                    >
-                                        <circle
-                                            cx="18"
-                                            cy="18"
-                                            r="16"
-                                            fill="#081c22"
-                                        />
-                                        <circle
-                                            cx="18"
-                                            cy="18"
-                                            r="16"
-                                            fill="none"
-                                            stroke="#21d07a"
-                                            strokeWidth="2"
-                                            strokeDasharray={`${Math.floor(
-                                                movie.vote_average * 10
-                                            )}, 100`}
-                                            className="-rotate-90 origin-center"
-                                        />
-                                    </svg>
-                                    <span className="absolute inset-0 flex items-center justify-center text-lg font-bold">
-                                        {Math.floor(movie.vote_average * 10)}
-                                        <span className="text-[8px]">%</span>
-                                    </span>
-                                </div>
-                                <span className="w-10 text-xs font-bold leading-tight">
-                                    User Score
-                                </span>
-                            </div>
+                            <UserScore userScore={movie.vote_average * 10} />
 
                             {/* Emoji Reactions */}
                             <div className="flex gap-1 text-xl">
-                                <span className="cursor-pointer hover:scale-125 transition-transform">😆</span>
-                                <span className="cursor-pointer hover:scale-125 transition-transform">😍</span>
-                                <span className="cursor-pointer hover:scale-125 transition-transform">🤯</span>
+                                <span className="cursor-pointer hover:scale-125 transition-transform">
+                                    😆
+                                </span>
+                                <span className="cursor-pointer hover:scale-125 transition-transform">
+                                    😍
+                                </span>
+                                <span className="cursor-pointer hover:scale-125 transition-transform">
+                                    🤯
+                                </span>
                             </div>
 
                             {/* Vibe Button */}

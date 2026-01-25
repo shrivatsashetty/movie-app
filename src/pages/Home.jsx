@@ -1,11 +1,11 @@
 import { useState, useEffect, useMemo } from "react";
 import { useDebounce } from "react-use";
+import { useSelector, useDispatch } from "react-redux";
+import { setSelectedMovie } from "../redux/selectedMovie/selectedMovieSlice";
 
 import Search from "../components/Search";
 import Spinner from "../components/Spinner";
 import MovieCard from "../components/MovieCard";
-
-// import CurrentMovieContext from "../contexts/CurrentMovieContext";
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 const API_BASE_URL = "https://api.themoviedb.org/3";
@@ -33,7 +33,9 @@ function App() {
 
     const [currentPage, setCurrentPage] = useState(0);
 
-    const [selectedMovie, setSelectedMovie] = useState({});
+    // create a variable to hold redux state
+    const selectedMovie = useSelector((state) => state.selectedMovie.value);
+    const dispatch = useDispatch();
 
     const fetchMovies = async (query = "") => {
         setIsLoading(true);
@@ -127,7 +129,7 @@ function App() {
                                         <MovieCard
                                             key={movie.id}
                                             movie={movie}
-                                            onClickFunction={setSelectedMovie}
+                                            onClickFunction={() => dispatch(setSelectedMovie(movie))}
                                         />
                                     ))}
                             </ul>
